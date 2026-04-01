@@ -1,0 +1,114 @@
+﻿* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+
+body {
+    background-color: white; overflow: hidden;
+    width: 100vw; height: 100vh;
+}
+
+
+.screen-wrapper {
+    display: grid; grid-template-rows: repeat(4, 1fr);
+    width: 100vw; height: 100vh;
+}
+
+
+.top-section {
+    display: flex; justify-content: center; align-items: center;
+    padding: 10px;
+}
+
+
+.chromebook-container {
+    width: 90%; max-height: 90vh; aspect-ratio: 16 / 10;
+    border: 0.8vw solid #333; background-color: #fff;
+    position: relative; padding: 2%;
+}
+
+
+.info-wrapper {
+    position: absolute; top: 5%; left: 3%;
+    width: 55%; height: 55%;
+    display: flex; flex-direction: column; gap: 5%;
+}
+
+
+.info-box { flex: 1; border: 0.5vw solid #333; display: flex; overflow: hidden; }
+
+
+.period-n {
+    width: 25%; background: #f0f0f0; border-right: 0.5vw solid #333;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 3.2vw; font-weight: bold; color: #ff0000;
+}
+
+
+.subject-info { width: 75%; display: flex; flex-direction: column; justify-content: center; padding-left: 5%; }
+
+
+.sub-name { font-size: 3vw; font-weight: bold; color: #000; }
+.teacher-name { font-size: 2.3vw; color: #000; font-weight: normal; }
+
+
+.timer-circle {
+    position: absolute; top: 5%; right: 3%;
+    width: 25vw; height: 25vw; max-width: 120px; max-height: 120px;
+    border: 1vw solid #333; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 2vw;
+    font-weight: bold; color: #ff69b4;
+}
+
+
+.bottom-left-wrapper {
+    position: absolute; bottom: 5%; left: 3%;
+    display: flex; flex-direction: column; gap: 2px;
+}
+
+
+.date-box, .dday-box {
+    width: 30vw; border: 0.5vw solid #333;
+    display: flex; justify-content: center; align-items: center;
+    background: white;
+}
+
+
+.date-box { height: 8vw; max-height: 35px; font-size: 2.2vw; font-weight: bold; color: #32cd32; }
+.dday-box { height: 12vw; max-height: 50px; cursor: pointer; }
+.dday-display { font-size: 2.3vw; font-weight: 300; color: #333; }
+
+
+.memo-box {
+    position: absolute; bottom: 5%; right: 3%;
+    width: 35%; height: 40%; border: 0.5vw solid #333;
+    display: flex; flex-direction: column;
+}
+
+
+.memo-header { font-size: 2.2vw; font-weight: bold; border-bottom: 0.3vw solid #333; background: #eee; text-align: center; }
+#memo-content { flex: 1; border: none; resize: none; padding: 5%; font-size: 1em; outline: none; }
+
+
+.empty-section { background-color: white; }
+
+
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 100; justify-content: center; align-items: center;
+}
+.modal-content { background: white; border: 0.8vw solid #333; padding: 20px; width: 80%; max-width: 300px; text-align: center; }
+.modal-content input { width: 100%; margin: 10px 0; padding: 10px; border: 2px solid #333; }
+.modal-btns button { padding: 10px 20px; margin: 5px; border: 2px solid #333; background: white; font-weight: bold; }
+
+
+@media (min-width: 768px) {
+    .period-n { font-size: 18px; }
+    .sub-name { font-size: 16px; }
+    .teacher-name { font-size: 12px; }
+    .timer-circle { font-size: 14px; }
+    .date-box { font-size: 12px; }
+    .dday-display { font-size: 12px; }
+}

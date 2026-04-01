@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daegun Timetable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="screen-wrapper">
+    <div class="top-section">
+        <div class="chromebook-container">
+            <div class="info-wrapper">
+                <div class="info-box">
+                    <div class="period-n" id="cp-n">-</div>
+                    <div class="subject-info">
+                        <div class="sub-name" id="cp-s">현재 과목</div>
+                        <div class="teacher-name" id="cp-t">선생님</div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <div class="period-n" id="np-n">-</div>
+                    <div class="subject-info">
+                        <div class="sub-name" id="np-s">다음 과목</div>
+                        <div class="teacher-name" id="np-t">선생님</div>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-circle" id="timer">00:00:00</div>
+            <div class="bottom-left-wrapper">
+                <div class="date-box" id="today-date">0월 0일 0요일</div>
+                <div class="dday-box" onclick="openModal()">
+                    <div class="dday-display" id="dday-text">D-DAY 설정</div>
+                </div>
+            </div>
+            <div class="memo-box">
+                <div class="memo-header">MEMO</div>
+                <textarea id="memo-content" placeholder="내용 입력"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="empty-section"></div>
+    <div class="empty-section"></div>
+    <div class="empty-section"></div>
+</div>
+
+
+<div id="emergency-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:white; z-index:9999;">
+    <img id="emergency-img" src="Screenshot 2026-03-20 5.14.13 PM.jpg" style="display:none; width:100%; height:100%; object-fit: contain;">
+    <embed id="emergency-pdf" src="마플시너지-공통수학1-정답및-해설.pdf" type="application/pdf" style="display:none; width:100%; height:100%;">
+</div>
+
+
+<div class="modal" id="dday-modal">
+    <div class="modal-content">
+        <h3>디데이 설정</h3>
+        <input type="date" id="input-date">
+        <input type="text" id="input-text" placeholder="일정 이름">
+        <div class="modal-btns">
+            <button onclick="saveDday()">확인</button>
+            <button onclick="closeModal()">취소</button>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
